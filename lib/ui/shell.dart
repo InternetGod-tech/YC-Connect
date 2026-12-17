@@ -5,6 +5,7 @@ import '../core/theme.dart';
 import '../domain/models.dart';
 import 'about.dart';
 import 'admin.dart';
+import 'community.dart';
 import 'followups.dart';
 import 'home.dart';
 import 'referrals.dart';
@@ -30,8 +31,10 @@ List<Dest> destinationsFor(Role r) {
     case Role.youth:
       return [
         home,
-        Dest('services', 'Find services', Icons.search, Icons.search, (go) => const FindServicesScreen()),
-        Dest('referrals', 'My referrals', Icons.assignment_outlined, Icons.assignment, (go) => const ReferralsScreen()),
+        Dest('community', 'Community', Icons.groups_2_outlined, Icons.groups_2, (go) => const CommunityScreen()),
+        Dest('reels', 'Reels', Icons.play_circle_outline, Icons.play_circle, (go) => const ReelsScreen()),
+        Dest('services', 'Get support', Icons.volunteer_activism_outlined, Icons.volunteer_activism, (go) => const FindServicesScreen()),
+        Dest('referrals', 'My requests', Icons.assignment_outlined, Icons.assignment, (go) => const ReferralsScreen(), primary: false),
         settings,
         about,
       ];
@@ -95,7 +98,7 @@ class _ShellState extends State<Shell> {
     final content = KeyedSubtree(key: ValueKey('${app.user.id}-${d.key}'), child: d.builder((k) => _goKey(dests, k)));
 
     final appBar = AppBar(
-      title: Text(d.key == 'home' && app.user.role != Role.admin ? 'YouthCare Connect' : d.key == 'home' ? 'Programme overview' : d.label),
+      title: Text(d.key == 'home' && app.user.role != Role.admin ? 'Care Connect' : d.key == 'home' ? 'Programme overview' : d.label),
       actions: [
         if (_i != 0) IconButton(tooltip: 'Go to Home', icon: const Icon(Icons.home_outlined), onPressed: () => setState(() => _i = 0)),
         wide
@@ -110,21 +113,24 @@ class _ShellState extends State<Shell> {
     if (wide) {
       return Scaffold(
         appBar: appBar,
-        body: Row(children: [
-          SafeArea(
-            child: NavigationRail(
-              extended: width >= 1100,
-              selectedIndex: _i,
-              labelType: width >= 1100 ? NavigationRailLabelType.none : NavigationRailLabelType.all,
-              onDestinationSelected: (i) => setState(() => _i = i),
-              leading: const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: Logo(height: 48)),
-              destinations: [
-                for (final x in dests) NavigationRailDestination(icon: Icon(x.icon), selectedIcon: Icon(x.selectedIcon), label: Text(x.label)),
-              ],
+        body: Stack(children: [
+          const AmbientBackdrop(),
+          Row(children: [
+            SafeArea(
+              child: NavigationRail(
+                extended: width >= 1100,
+                selectedIndex: _i,
+                labelType: width >= 1100 ? NavigationRailLabelType.none : NavigationRailLabelType.all,
+                onDestinationSelected: (i) => setState(() => _i = i),
+                leading: const Padding(padding: EdgeInsets.symmetric(vertical: 12), child: Logo(height: 48)),
+                destinations: [
+                  for (final x in dests) NavigationRailDestination(icon: Icon(x.icon), selectedIcon: Icon(x.selectedIcon), label: Text(x.label)),
+                ],
+              ),
             ),
-          ),
-          VerticalDivider(width: 1, color: Theme.of(context).colorScheme.outlineVariant),
-          Expanded(child: content),
+            VerticalDivider(width: 1, color: Theme.of(context).colorScheme.outlineVariant),
+            Expanded(child: content),
+          ]),
         ]),
       );
     }
@@ -135,7 +141,7 @@ class _ShellState extends State<Shell> {
     final selected = cur.primary ? primary.indexOf(cur) : primary.length;
     return Scaffold(
       appBar: appBar,
-      body: content,
+      body: Stack(children: [const AmbientBackdrop(), content]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: selected,
         onDestinationSelected: (i) {

@@ -13,13 +13,13 @@ class AboutScreen extends StatelessWidget {
     return PageBody(maxWidth: 760, children: [
       const Align(alignment: Alignment.centerLeft, child: Logo(height: 96)),
       const SizedBox(height: Gap.l),
-      Semantics(header: true, child: Text('About YouthCare Connect', style: t.displaySmall)),
+      Semantics(header: true, child: Text('About Care Connect', style: t.displaySmall)),
       const SizedBox(height: Gap.s),
-      Text('Youth Health Referral & Continuity Platform', style: t.titleMedium?.copyWith(color: cs.primary)),
+      Text('Youth community and practical support, connected.', style: t.titleMedium?.copyWith(color: cs.primary)),
       const SectionTitle('What it does'),
-      const Text('YouthCare Connect helps a young person move from needing support to receiving it. They find a service, send a request, and see who needs to act next, until the follow-up is recorded and the referral is closed. Support workers and providers use the same record, so a referral does not disappear between services.'),
+      const Text('Care Connect connects young people around shared interests and positive community activities, with short-form ideas and a clear route to practical support. Its original youth health and wellbeing service discovery, requests and follow-up remain part of the project.'),
       const SectionTitle('Why it exists'),
-      const Text('Getting from recognising a need to completing follow-up can involve several services and no single place to see progress. We believe fragmentation between services is a root cause, and we are testing that with stakeholder conversations and a mapped service pathway. YouthCare Connect starts in Zimbabwe.'),
+      const Text('The current prototype is a local-only demonstration of service discovery, requests and follow-up. Its service directory is sample data, not a live or verified list. The first service area is Zimbabwe; local services, safeguarding rules and consent workflows need review before real cases are handled.'),
       const SectionTitle('HackLab'),
       const Text('Category 1: Holistic Youth Health & Well-being.'),
       const SectionTitle('Founder and team lead'),
@@ -34,7 +34,7 @@ class AboutScreen extends StatelessWidget {
           Text('Project Founder & Team Lead', style: const TextStyle(fontWeight: FontWeight.w700)),
           const Text('Sole Software and Technical Lead'),
           const SizedBox(height: Gap.s),
-          const Text('Responsible for product architecture, implementation, integration, security, testing and technical maintenance of YouthCare Connect under the MYTHOSPRIME technology portfolio.'),
+          const Text('Responsible for product architecture, implementation, integration, security, testing and technical maintenance of Care Connect under the MYTHOSPRIME technology portfolio.'),
         ]);
         return c.maxWidth > 560
             ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [photo, const SizedBox(width: Gap.l), Expanded(child: text)])
@@ -48,7 +48,7 @@ class AboutScreen extends StatelessWidget {
       const SectionTitle('Names, side by side'),
       Panel(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: const [
-          KV('YouthCare Connect', 'The product, and the HackLab team project.'),
+          KV('Care Connect', 'The product, and the HackLab team project.'),
           KV('PROJECT-CORE', 'The engineering codename for the software.'),
           KV('MYTHOSPRIME', 'The technology portfolio the software is built under.'),
         ]),
@@ -67,7 +67,7 @@ class AboutScreen extends StatelessWidget {
       OutlinedButton.icon(
         icon: const Icon(Icons.description_outlined),
         label: const Text('Open-source licences'),
-        onPressed: () => showLicensePage(context: context, applicationName: 'YouthCare Connect', applicationVersion: appVersion),
+        onPressed: () => showLicensePage(context: context, applicationName: 'Care Connect', applicationVersion: appVersion),
       ),
     ]);
   }

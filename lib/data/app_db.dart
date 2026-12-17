@@ -86,7 +86,7 @@ class AppDb {
       final v = probe.select('PRAGMA user_version').first['user_version'] as int;
       final n = probe.select("SELECT COUNT(*) n FROM sqlite_master WHERE name IN ('referrals','services','audit')").first['n'] as int;
       if (v == 0 || v > schemaVersion || n != 3) {
-        throw StateError('That file is not a YouthCare Connect backup.');
+        throw StateError('That file is not a Care Connect demo backup.');
       }
     } finally {
       probe.dispose();

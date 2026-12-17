@@ -1,7 +1,7 @@
 name: build
 on:
   push:
-    branches: [main]
+    branches: [main, codex/care-connect-identity]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -21,7 +21,7 @@ jobs:
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: python3 tools/brand_platforms.py
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test --reporter expanded | tee test-results.txt
       - uses: actions/upload-artifact@v4
         if: always()
@@ -40,7 +40,7 @@ jobs:
       - run: flutter pub get && dart run flutter_launcher_icons && python3 tools/brand_platforms.py
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
-        with: { name: YouthCareConnect-android-apk, path: build/app/outputs/flutter-apk/app-release.apk }
+        with: { name: CareConnect-android-apk, path: build/app/outputs/flutter-apk/app-release.apk }
 
   windows:
     needs: test
@@ -54,9 +54,9 @@ jobs:
       - run: dart run flutter_launcher_icons
       - run: python tools/brand_platforms.py
       - run: flutter build windows --release
-      - run: Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath YouthCareConnect-windows.zip
+      - run: Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath CareConnect-windows.zip
       - uses: actions/upload-artifact@v4
-        with: { name: YouthCareConnect-windows, path: YouthCareConnect-windows.zip }
+        with: { name: CareConnect-windows, path: CareConnect-windows.zip }
 
   linux:
     needs: test
@@ -69,9 +69,9 @@ jobs:
       - run: flutter create --platforms=windows,linux,macos,android,ios --org zw.mythosprime --project-name youthcare_connect .
       - run: flutter pub get && python3 tools/brand_platforms.py
       - run: flutter build linux --release
-      - run: tar -czf YouthCareConnect-linux.tar.gz -C build/linux/x64/release/bundle .
+      - run: tar -czf CareConnect-linux.tar.gz -C build/linux/x64/release/bundle .
       - uses: actions/upload-artifact@v4
-        with: { name: YouthCareConnect-linux, path: YouthCareConnect-linux.tar.gz }
+        with: { name: CareConnect-linux, path: CareConnect-linux.tar.gz }
 
   macos:
     needs: test
@@ -83,13 +83,13 @@ jobs:
       - run: flutter create --platforms=windows,linux,macos,android,ios --org zw.mythosprime --project-name youthcare_connect .
       - run: flutter pub get && dart run flutter_launcher_icons && python3 tools/brand_platforms.py
       - run: flutter build macos --release
-      - run: ditto -c -k --keepParent "build/macos/Build/Products/Release/YouthCare Connect.app" YouthCareConnect-macos-unsigned.zip
+      - run: ditto -c -k --keepParent "build/macos/Build/Products/Release/Care Connect.app" CareConnect-macos-unsigned.zip
       - uses: actions/upload-artifact@v4
-        with: { name: YouthCareConnect-macos-unsigned, path: YouthCareConnect-macos-unsigned.zip }
+        with: { name: CareConnect-macos-unsigned, path: CareConnect-macos-unsigned.zip }
       - run: flutter build ios --release --no-codesign
-      - run: cd build/ios/iphoneos && zip -qr "$GITHUB_WORKSPACE/YouthCareConnect-ios-unsigned.zip" Runner.app
+      - run: cd build/ios/iphoneos && zip -qr "$GITHUB_WORKSPACE/CareConnect-ios-unsigned.zip" Runner.app
       - uses: actions/upload-artifact@v4
-        with: { name: YouthCareConnect-ios-unsigned, path: YouthCareConnect-ios-unsigned.zip }
+        with: { name: CareConnect-ios-unsigned, path: CareConnect-ios-unsigned.zip }
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')

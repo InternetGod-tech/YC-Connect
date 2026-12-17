@@ -1,9 +1,9 @@
-"""Applies the YouthCare Connect display name to the platform folders created by `flutter create`.
+"""Applies the Care Connect display name to the platform folders created by `flutter create`.
 Run from the project root after bootstrap:  python tools/brand_platforms.py
 Safe to run more than once. Prints what it changed."""
 import pathlib, re
 
-NAME = "YouthCare Connect"
+NAME = "Care Connect"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def edit(rel, fn):

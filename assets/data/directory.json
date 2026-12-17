@@ -1,5 +1,5 @@
 {
-  "_readme": "Edit this file to load your verified service directory. status: draft | pending | verified | unavailable. Only set 'verified' after the provider has confirmed the details. The file is read when the database is first created or reset.",
+  "_readme": "DEMO DATA ONLY: these sample facilities, service details, eligibility statements and opening times are not a live or verified directory. Replace them with entries confirmed by each provider before any public launch. status: draft | pending | verified | unavailable. Only set 'verified' after the provider has confirmed the details. The file is read when the database is first created or reset.",
   "categories": [
     "Mental health & counselling",
     "Sexual & reproductive health",
