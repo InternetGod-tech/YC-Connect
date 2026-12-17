@@ -8,8 +8,8 @@ extension RoleLabel on Role {
         Role.admin => 'Programme administrator',
       };
   String get blurb => switch (this) {
-        Role.youth => 'Find a service, request a referral and follow it step by step.',
-        Role.worker => 'Create requests on behalf of a young person and keep each handoff moving.',
+        Role.youth => 'Connect with your community, discover ideas and find support.',
+        Role.worker => 'Coordinate support requests and keep each handoff moving.',
         Role.provider => 'Respond to referrals, record attendance and complete follow-up.',
         Role.admin => 'Review programme figures, manage the directory and check the activity log.',
       };

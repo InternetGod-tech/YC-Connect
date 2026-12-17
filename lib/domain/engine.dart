@@ -246,7 +246,7 @@ class Engine {
       subj = u.subjectCode!;
     } else {
       subj = (subjectCode ?? '').trim();
-      if (!_codeRe.hasMatch(subj)) throw DomainError(400, 'The young person code must be 4 to 16 capital letters, digits or hyphens.');
+      if (!_codeRe.hasMatch(subj)) throw DomainError(400, 'The member code must be 4 to 16 capital letters, digits or hyphens.');
       contactPref = 'worker';
     }
     if (idemKey != null && idemKey.length > 64) throw DomainError(400, 'Invalid request key.');
@@ -286,7 +286,7 @@ class Engine {
     }
     final why = (reason ?? '').trim();
     if (why.length > 200) throw DomainError(400, 'Keep the reason to 200 characters or fewer.');
-    if ((action == 'decline' || action == 'reroute') && why.isEmpty) throw DomainError(400, 'Give a short reason so the young person understands.');
+    if ((action == 'decline' || action == 'reroute') && why.isEmpty) throw DomainError(400, 'Give a short reason so the requester understands.');
     final detail = <String, Object?>{'from': r.status, 'to': spec.to};
     if (why.isNotEmpty) detail['reason'] = why;
     final sets = <String, Object?>{};
@@ -318,7 +318,7 @@ class Engine {
     return spec.to;
   }
 
-  /// Timeline for one referral. Staff see actor names; the young person sees roles.
+  /// Timeline for one referral. Staff see actor names; requesters see roles.
   List<HistoryEvent> history(AppUser u, String id) {
     getReferral(u, id);
     final rows = _db.select(

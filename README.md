@@ -1,9 +1,11 @@
-# YouthCare Connect
-**Youth Health Referral & Continuity Platform** · engineering codename PROJECT-CORE · MYTHOSPRIME · HackLab Category 1
+# Care Connect
+**Community care and support, connected.** · engineering codename PROJECT-CORE · MYTHOSPRIME
 
-A native Flutter application (Windows, Linux, macOS, Android, iOS) that lets a young person find a service, send a referral request, and see who has to act next until follow-up is recorded and the referral closes. Support workers, providers and programme administrators work from the same record.
+A Flutter youth community prototype for connecting around shared interests, discovering short-form video and finding support. Its original youth health and wellbeing service discovery, request and referral workflow remains a core experience. The interface uses a modern indigo, violet and coral palette with subdued ambient motion and translucent panels.
 
-Everything runs on the device with a local SQLite database. No server, no account, no hosting cost.
+The current build runs on the device with a local SQLite database. It has no sign-in, server, sync or web target. The directory is sample data only; no public or real-world service is connected.
+
+The broader product direction, including the community feed, reels, support pathways, safeguarding and free-hosting evaluation, is in [docs/PRODUCT_DIRECTION.md](docs/PRODUCT_DIRECTION.md).
 
 ## Status (read this first)
 This repository was written without access to a Flutter SDK, so **it has not yet been compiled or run**. What has and has not been checked:
@@ -29,10 +31,10 @@ First job: run the commands below, then send me the analyzer/test output so I ca
    flutter test
    flutter run -d windows
    ```
-   `bootstrap.ps1` creates the platform folders, generates launcher icons from `assets/brand/app_icon.png`, and sets the display name.
+   `bootstrap.ps1` creates the platform folders, generates launcher icons from `assets/brand/care_connect_mark.png`, and sets the display name.
 4. If PowerShell blocks the script: run `powershell -ExecutionPolicy Bypass -File .\tools\bootstrap.ps1` (affects that one run only).
 
-**`flutter test` on Windows** needs `sqlite3.dll` on the path. Download the 64-bit DLL from https://sqlite.org/download.html and put it in the project root. If you would rather not, push to GitHub and let the workflow run the tests on Linux.
+**`flutter test` on Windows** needs `sqlite3.dll` on the path. Download the 64-bit DLL from https://sqlite.org/download.html and put it in the project root. If you would rather not, push to GitHub and let the workflow run the checks on Linux.
 
 ## Free distribution
 1. Create a **public** GitHub repository and push this folder (free Actions minutes apply to public repos; check GitHub's current terms).
@@ -41,15 +43,17 @@ First job: run the commands below, then send me the analyzer/test output so I ca
 
 | Platform | Output | Install | Signing |
 |---|---|---|---|
-| Android | `app-release.apk` | Copy to phone, allow install from this source | Debug-signed, for testing. Play Store needs your own keystore. |
-| Windows | `YouthCareConnect-windows.zip` | Unzip, run `youthcare_connect.exe` | Unsigned: SmartScreen shows a warning. |
-| Linux | `.tar.gz` bundle | Extract, run `./youthcare_connect` | n/a |
-| macOS | `…-macos-unsigned.zip` | Right-click → Open | Unsigned. Notarised distribution needs a paid Apple Developer account. |
-| iOS | Built with `--no-codesign` only | Cannot be installed | Needs a paid Apple Developer account. |
+| Android | `app-release.apk` (CareConnect-android-apk artifact) | Copy to phone, allow install from this source | Debug-signed, for testing. Play Store needs your own keystore. |
+| Windows | `CareConnect-windows.zip` | Unzip, run `youthcare_connect.exe` | Unsigned: SmartScreen shows a warning. |
+| Linux | `CareConnect-linux.tar.gz` | Extract, run `./youthcare_connect` | n/a |
+| macOS | `CareConnect-macos-unsigned.zip` | Right-click → Open | Unsigned. Notarised distribution needs a paid Apple Developer account. |
+| iOS | `CareConnect-ios-unsigned.zip` | Cannot be installed | Needs a paid Apple Developer account. |
+
+These artifacts are downloadable builds, not a shared online service. The shared web app is a separate milestone: this repository has no web target, account sign-in, server API or cloud database yet. The free hosting route and its limits are documented in [docs/PRODUCT_DIRECTION.md](docs/PRODUCT_DIRECTION.md).
 
 ## Loading your verified directory
 Edit `assets/data/directory.json` (format explained inside the file). Set a service to `"verified"` only after the provider has confirmed it. The file is read when the database is first created or when an administrator resets data. Existing installs keep their data until reset; use **Data → Reset** (after a backup).
-Admins can also add and edit services inside the app (Directory).
+Admins can also add and edit services inside the app (Directory). All current entries are demo data and must be replaced with provider-confirmed information before public use.
 
 ## How the app is organised
 ```
@@ -67,8 +71,8 @@ Sign-in is not enabled. Use **Switch role** (top bar) or Settings. Production si
 
 | Role | Can |
 |---|---|
-| Young person | Find services, request, follow own referrals |
-| Support worker | Create requests for a young person code, complete follow-up on their referrals |
+| Young person | Explore community previews, find services, request support, follow own requests |
+| Support worker | Coordinate requests and complete follow-up |
 | Service provider | Accept, pass on, decline, record attendance, complete follow-up for their facility only |
 | Programme administrator | Counts, directory edits, activity log, backup/restore/reset. No personal details, no referral actions |
 
@@ -88,7 +92,9 @@ Admin → **Data**. Backups are `.db` files in `Documents/YouthCareConnect-backu
 | Port or device not found | `flutter devices`; enable Windows desktop with `flutter config --enable-windows-desktop`. |
 
 ## Known limitations
-- Local, single-device data. No sync, no server, no sign-in yet.
+- Local, single-device data. No sync, no server, no sign-in or web build yet.
+- Community and reels are sample UI previews. Accounts, shared posting, video playback and moderation are not implemented.
+- Current service listings and age/eligibility details are demo values, not verified provider information.
 - Audit log is a table on the device, not tamper-proof.
 - Facility-level administrator is not a separate role yet; the administrator is programme-wide.
 - No push notifications. Language packs are not implemented (text is English, in one place per screen).

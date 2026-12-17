@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 
-/// Design tokens. Greens come from the YouthCare Connect / MYTHOSPRIME marks.
+/// Design tokens for Care Connect's calm, inclusive visual identity.
 class Brand {
-  static const green = Color(0xFF1B5E20);
-  static const greenMid = Color(0xFF2E7D32);
-  static const leaf = Color(0xFF7CB342);
-  static const mint = Color(0xFF8FD18F);
+  static const indigo = Color(0xFF5546D7);
+  static const violet = Color(0xFF927BFF);
+  static const lilac = Color(0xFFC7BCFF);
+  static const coral = Color(0xFFFF806E);
+  static const ink = Color(0xFF17152F);
+  static const warm = Color(0xFFFFB899);
 }
 
 class Gap {
@@ -31,33 +33,33 @@ class _NoTransition extends PageTransitionsBuilder {
 
 ThemeData buildTheme(Brightness b, {required bool reduceMotion}) {
   final dark = b == Brightness.dark;
-  final base = ColorScheme.fromSeed(seedColor: Brand.green, brightness: b);
+  final base = ColorScheme.fromSeed(seedColor: Brand.indigo, brightness: b);
   final scheme = dark
       ? base.copyWith(
-          primary: Brand.mint,
-          onPrimary: const Color(0xFF06280B),
-          primaryContainer: const Color(0xFF1E4A24),
-          onPrimaryContainer: const Color(0xFFD7F5D8),
-          surface: const Color(0xFF111713),
-          onSurface: const Color(0xFFE4EBE4),
-          onSurfaceVariant: const Color(0xFFB9C4BA),
-          outline: const Color(0xFF7D897E),
-          outlineVariant: const Color(0xFF39433B),
+          primary: Brand.lilac,
+          onPrimary: const Color(0xFF20164E),
+          primaryContainer: const Color(0xFF39306A),
+          onPrimaryContainer: const Color(0xFFE7E1FF),
+          surface: const Color(0xFF171626),
+          onSurface: const Color(0xFFF0EFF8),
+          onSurfaceVariant: const Color(0xFFC4C1D6),
+          outline: const Color(0xFF8985A3),
+          outlineVariant: const Color(0xFF39364D),
           error: const Color(0xFFFFB4AB),
-          surfaceContainerHighest: const Color(0xFF232B25),
+          surfaceContainerHighest: const Color(0xFF252337),
         )
       : base.copyWith(
-          primary: Brand.green,
+          primary: Brand.indigo,
           onPrimary: Colors.white,
-          primaryContainer: const Color(0xFFDDF1DE),
-          onPrimaryContainer: const Color(0xFF0B3A12),
-          surface: const Color(0xFFFAFAF6),
-          onSurface: const Color(0xFF16201A),
-          onSurfaceVariant: const Color(0xFF424D45),
-          outline: const Color(0xFF6B766D),
-          outlineVariant: const Color(0xFFD3DAD1),
+          primaryContainer: const Color(0xFFE9E5FF),
+          onPrimaryContainer: const Color(0xFF302568),
+          surface: const Color(0xFFF7F6FC),
+          onSurface: const Color(0xFF201F32),
+          onSurfaceVariant: const Color(0xFF5F5C73),
+          outline: const Color(0xFF817D98),
+          outlineVariant: const Color(0xFFDFDDED),
           error: const Color(0xFFB3261E),
-          surfaceContainerHighest: const Color(0xFFEDEFE8),
+          surfaceContainerHighest: const Color(0xFFECEAF5),
         );
   final t = ThemeData(brightness: b, useMaterial3: true).textTheme;
   final text = t.copyWith(
@@ -75,6 +77,27 @@ ThemeData buildTheme(Brightness b, {required bool reduceMotion}) {
     brightness: b,
     colorScheme: scheme,
     scaffoldBackgroundColor: scheme.surface,
+    appBarTheme: AppBarTheme(
+      backgroundColor: scheme.surface,
+      foregroundColor: scheme.onSurface,
+      centerTitle: false,
+      elevation: 0,
+      scrolledUnderElevation: 0.5,
+    ),
+    cardTheme: CardThemeData(
+      color: scheme.surface,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: scheme.outlineVariant)),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: scheme.surface,
+      border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: scheme.outlineVariant)),
+      focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: scheme.primary, width: 2)),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+    ),
     textTheme: text,
     visualDensity: VisualDensity.standard,
     focusColor: scheme.primary.withValues(alpha: 0.25),

@@ -66,7 +66,7 @@ class SettingsScreen extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: const [
           Text('Where your information is kept', style: TextStyle(fontWeight: FontWeight.w700)),
           SizedBox(height: Gap.xs),
-          Text('Referral records are kept in a database on this device. Nothing is sent over the internet.'),
+          Text('Request records are kept in a database on this device. Nothing is sent over the internet.'),
           SizedBox(height: Gap.s),
           Text('What to put in a note', style: TextStyle(fontWeight: FontWeight.w700)),
           SizedBox(height: Gap.xs),
@@ -74,11 +74,11 @@ class SettingsScreen extends StatelessWidget {
           SizedBox(height: Gap.s),
           Text('Who can see a referral', style: TextStyle(fontWeight: FontWeight.w700)),
           SizedBox(height: Gap.xs),
-          Text('The young person, the support worker who created it, and the provider at the receiving facility. Administrators see counts and activity, not personal details.'),
+          Text('The requester, the support worker who created it, and the provider at the receiving facility. Administrators see counts and activity, not personal details.'),
         ]),
       ),
       const SectionTitle('Version'),
-      const Panel(child: KV('YouthCare Connect', 'Version $appVersion (build $appBuild)')),
+      const Panel(child: KV('Care Connect', 'Version $appVersion (build $appBuild)')),
     ]);
   }
 }

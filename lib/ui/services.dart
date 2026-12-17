@@ -26,10 +26,11 @@ class _FindServicesScreenState extends State<FindServicesScreen> {
     final q = _q.trim().toLowerCase();
     if (q.isNotEmpty) list = list.where((s) => '${s.facilityName} ${s.district} ${s.province}'.toLowerCase().contains(q)).toList();
     return PageBody(children: [
-      Text(worker ? 'Create a request' : 'Find services', style: Theme.of(context).textTheme.headlineMedium),
+      Text(worker ? 'Create a request' : 'Browse support', style: Theme.of(context).textTheme.headlineMedium),
       const SizedBox(height: Gap.xs),
-      Text(worker ? 'Choose the service that fits the young person, then complete the request.' : 'Choose the kind of support you are looking for.'),
+      Text(worker ? 'Choose a suitable service, then complete the request.' : 'Choose the kind of support you are looking for.'),
       const SizedBox(height: Gap.m),
+      if (!worker) Notice('This prototype uses sample service listings. It is not a live directory and cannot connect you to a real provider.', icon: Icons.info_outline),
       Wrap(spacing: Gap.s, runSpacing: Gap.s, children: [
         ChoiceChip(label: const Text('All support'), selected: _category == null, onSelected: (_) => setState(() => _category = null)),
         for (final c in e.categories()) ChoiceChip(label: Text(c), selected: _category == c, onSelected: (_) => setState(() => _category = c)),
@@ -132,12 +133,12 @@ class _RequestScreenState extends State<RequestScreen> {
             ]),
           ),
           if (worker) ...[
-            const SectionTitle('Young person'),
+            const SectionTitle('Community member'),
             TextFormField(
               controller: _code,
               textCapitalization: TextCapitalization.characters,
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9-]')), LengthLimitingTextInputFormatter(16)],
-              decoration: fieldDeco('Young person code', helper: 'Use your programme code, such as YTH-0007. Do not enter a name.'),
+              decoration: fieldDeco('Member code', helper: 'Use the programme code. Do not enter a name.'),
               validator: (v) => RegExp(r'^[A-Za-z0-9-]{4,16}$').hasMatch(v?.trim() ?? '') ? null : 'Enter a code of 4 to 16 letters, digits or hyphens.',
             ),
           ] else ...[

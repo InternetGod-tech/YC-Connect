@@ -42,7 +42,7 @@ class _Themed extends StatelessWidget {
     final sysReduce = WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations;
     final reduce = app.reduceMotion || sysReduce;
     return MaterialApp(
-      title: 'YouthCare Connect',
+      title: 'Care Connect',
       debugShowCheckedModeBanner: false,
       themeMode: app.themeMode,
       theme: buildTheme(Brightness.light, reduceMotion: reduce),
@@ -61,7 +61,7 @@ class StartupError extends StatelessWidget {
   final String message;
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'YouthCare Connect',
+        title: 'Care Connect',
         theme: buildTheme(Brightness.light, reduceMotion: false),
         home: Scaffold(
           body: Center(
@@ -70,9 +70,9 @@ class StartupError extends StatelessWidget {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 const Icon(Icons.error_outline, size: 48),
                 const SizedBox(height: 16),
-                const Text('YouthCare Connect could not start', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700), textAlign: TextAlign.center),
+                const Text('Care Connect could not start', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700), textAlign: TextAlign.center),
                 const SizedBox(height: 8),
-                const Text('The local data file could not be opened. Close the app and open it again. If this keeps happening, restore a backup or reinstall.', textAlign: TextAlign.center),
+                const Text('The local demo data could not be opened. Close the app and open it again. If this keeps happening, restore a backup or reinstall.', textAlign: TextAlign.center),
                 const SizedBox(height: 16),
                 SelectableText(message, style: const TextStyle(fontSize: 12)),
               ]),

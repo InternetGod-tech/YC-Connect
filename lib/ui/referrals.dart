@@ -11,7 +11,7 @@ String ownerText(Role viewer, Owner o) {
     case Owner.nobody:
       return 'No action needed';
     case Owner.youth:
-      return viewer == Role.youth ? 'You' : 'The young person';
+      return viewer == Role.youth ? 'You' : 'The requester';
     case Owner.worker:
       return viewer == Role.worker ? 'You' : viewer == Role.youth ? 'Your support worker' : 'The support worker';
     case Owner.provider:
@@ -33,12 +33,12 @@ String nextStepText(Role viewer, Referral r) {
   }
   return switch (r.status) {
     'pending' => 'Waiting for the service provider to accept, pass on or decline.',
-    'accepted' => 'Accepted. Record attendance once the young person has been seen.',
+    'accepted' => 'Accepted. Record attendance once the requester has been seen.',
     'rerouted' => 'Passed on. The new facility needs to accept, pass on or decline.',
     'attended' => 'Visit recorded. A follow-up task has been created.',
     'follow_up_due' => 'Follow-up is due. Complete it with an outcome to close this referral.',
     'completed' => 'Closed. Follow-up outcome recorded.',
-    _ => 'Declined. The young person needs help choosing another service.',
+    _ => 'Declined. The requester may want to choose another service.',
   };
 }
 
@@ -73,7 +73,7 @@ class _ReferralsScreenState extends State<ReferralsScreen> {
     final u = app.user;
     final e = app.engine;
     final staff = u.role == Role.provider || u.role == Role.worker;
-    final title = switch (u.role) { Role.youth => 'My referrals', Role.worker => 'Referrals you created', Role.provider => 'Referral inbox', Role.admin => 'Referral oversight' };
+    final title = switch (u.role) { Role.youth => 'My requests', Role.worker => 'Referrals you created', Role.provider => 'Referral inbox', Role.admin => 'Referral oversight' };
     final all = e.listReferrals(u);
     bool needs(Referral r) => u.role == Role.youth ? e.nextOwner(r) == Owner.youth : e.allowedActions(u, r).isNotEmpty;
     final filters = <(String, String)>[
@@ -209,8 +209,8 @@ class ReferralDetailScreen extends StatelessWidget {
           child: Column(children: [
             KV('Service', r.category),
             KV('Facility', r.facilityName),
-            if (u.role != Role.admin) KV('Contact', r.contactPref == 'worker' ? 'Through a support worker' : 'Directly with the young person'),
-            if (r.subjectCode != null && u.role != Role.youth) KV('Young person', r.subjectCode!),
+            if (u.role != Role.admin) KV('Contact', r.contactPref == 'worker' ? 'Through a support worker' : 'Directly with the requester'),
+            if (r.subjectCode != null && u.role != Role.youth) KV('Member code', r.subjectCode!),
             KV('Sent', fmtDateTime(r.created)),
             KV('Last update', fmtDateTime(r.updated)),
             if ((r.note ?? '').isNotEmpty && u.role != Role.youth) KV('Note', r.note!),
@@ -242,8 +242,8 @@ class ReferralDetailScreen extends StatelessWidget {
       case 'attend':
       case 'no_show':
         final msg = switch (action) {
-          'accept' => 'Accept this referral for ${r.category}? The young person will see that it was accepted.',
-          'attend' => 'Record that the young person attended? A 7-day follow-up task will be created.',
+          'accept' => 'Accept this request for ${r.category}? The requester will see that it was accepted.',
+          'attend' => 'Record that the requester attended? A 7-day follow-up task will be created.',
           _ => 'Record a missed visit? A 7-day follow-up task will be created.',
         };
         if (!await confirm(context, title: actionLabels[action]!, body: msg, action: 'Confirm')) return;
@@ -253,7 +253,7 @@ class ReferralDetailScreen extends StatelessWidget {
           context: context,
           isScrollControlled: true,
           showDragHandle: true,
-          builder: (_) => _ActionSheet(title: 'Decline referral', help: 'Give a short reason. The young person will see it, so keep it clear and kind.', reasonLabel: 'Reason', submit: 'Decline referral'),
+          builder: (_) => _ActionSheet(title: 'Decline referral', help: 'Give a short reason. The requester will see it, so keep it clear and kind.', reasonLabel: 'Reason', submit: 'Decline referral'),
         );
       case 'reroute':
         final options = e.directory(category: r.category).where((s) => s.facilityId != r.facilityId && s.acceptingRequests).toList();

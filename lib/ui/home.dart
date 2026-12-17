@@ -46,46 +46,65 @@ class HomeScreen extends StatelessWidget {
     final needs = u.role == Role.youth ? open.where((r) => e.nextOwner(r) == Owner.youth).toList() : open.where((r) => e.allowedActions(u, r).isNotEmpty).toList();
 
     final headline = switch (u.role) {
-      Role.youth => 'Get to the right service.\nSee it through.',
+      Role.youth => 'Find your people. Share ideas. Get support.',
       Role.worker => 'Keep every handoff moving.',
       Role.provider => 'Your referral inbox.',
       Role.admin => '',
     };
     final sub = switch (u.role) {
-      Role.youth => 'Request a referral, see who needs to act next, and keep track until follow-up is done.',
-      Role.worker => 'Create requests with a young person, and see which referrals are waiting on someone.',
+      Role.youth => 'Connect around what you love, discover something new, and reach out when you need a hand.',
+      Role.worker => 'Coordinate requests with community members and see which handoffs need attention.',
       Role.provider => 'Respond to referrals for your facility, record visits and complete follow-up.',
       Role.admin => '',
     };
 
     return PageBody(children: [
-      const Align(alignment: Alignment.centerLeft, child: Logo(height: 84)),
-      const SizedBox(height: Gap.l),
-      Semantics(header: true, child: Text(headline, style: Theme.of(context).textTheme.displaySmall)),
-      const SizedBox(height: Gap.s),
-      Text(sub, style: Theme.of(context).textTheme.bodyLarge),
-      const SizedBox(height: Gap.l),
-      Wrap(spacing: Gap.s, runSpacing: Gap.s, children: [
-        if (u.role == Role.youth || u.role == Role.worker)
-          FilledButton.icon(icon: const Icon(Icons.search), label: Text(u.role == Role.youth ? 'Find a service' : 'Create a request'), onPressed: () => go('services')),
-        if (u.role == Role.provider) FilledButton.icon(icon: const Icon(Icons.inbox), label: const Text('Open inbox'), onPressed: () => go('referrals')),
-        OutlinedButton.icon(
-            icon: const Icon(Icons.assignment_outlined), label: Text(u.role == Role.provider ? 'All referrals' : 'My referrals'), onPressed: () => go('referrals')),
-        if (u.role != Role.youth) OutlinedButton.icon(icon: const Icon(Icons.event_repeat), label: const Text('Follow-up'), onPressed: () => go('followups')),
-      ]),
+      if (u.role == Role.youth)
+        _MemberWelcome(onCommunity: () => go('community'), onSupport: () => go('services'), onRequests: () => go('referrals'))
+      else ...[
+        const Align(alignment: Alignment.centerLeft, child: Logo(height: 56)),
+        const SizedBox(height: Gap.l),
+        Semantics(header: true, child: Text(headline, style: Theme.of(context).textTheme.displaySmall)),
+        const SizedBox(height: Gap.s),
+        Text(sub, style: Theme.of(context).textTheme.bodyLarge),
+        const SizedBox(height: Gap.l),
+        Wrap(spacing: Gap.s, runSpacing: Gap.s, children: [
+          if (u.role == Role.worker)
+            FilledButton.icon(icon: const Icon(Icons.search), label: const Text('Create a request'), onPressed: () => go('services')),
+          if (u.role == Role.provider) FilledButton.icon(icon: const Icon(Icons.inbox), label: const Text('Open inbox'), onPressed: () => go('referrals')),
+          OutlinedButton.icon(
+              icon: const Icon(Icons.assignment_outlined), label: Text(u.role == Role.provider ? 'All referrals' : 'My referrals'), onPressed: () => go('referrals')),
+          OutlinedButton.icon(icon: const Icon(Icons.event_repeat), label: const Text('Follow-up'), onPressed: () => go('followups')),
+        ]),
+      ],
+      if (u.role == Role.youth) ...[
+        const SectionTitle('Your community'),
+        Panel(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('A place to connect, create and discover.', style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: Gap.xs),
+            const Text('Explore youth interests, positive projects and short-form ideas. Community posts and reels shown in this preview are sample content.'),
+            const SizedBox(height: Gap.m),
+            Wrap(spacing: Gap.s, runSpacing: Gap.s, children: [
+              OutlinedButton.icon(icon: const Icon(Icons.groups_2_outlined), label: const Text('Open community'), onPressed: () => go('community')),
+              OutlinedButton.icon(icon: const Icon(Icons.play_circle_outline), label: const Text('Explore reels'), onPressed: () => go('reels')),
+            ]),
+          ]),
+        ),
+      ],
       const SectionTitle('At a glance'),
       Wrap(spacing: Gap.s, runSpacing: 0, children: [
-        Stat('${open.length}', u.role == Role.youth ? 'Open referrals' : 'Open referrals'),
+        Stat('${open.length}', u.role == Role.youth ? 'Open requests' : 'Open referrals'),
         if (u.role != Role.youth) Stat('${needs.length}', 'Need your action', tone: needs.isEmpty ? null : Sem.warning(context)),
         if (u.role != Role.youth) Stat('$dueOpen', 'Follow-ups open'),
         if (u.role != Role.youth) Stat('$overdue', 'Follow-ups overdue', tone: overdue == 0 ? null : Sem.danger(context)),
       ]),
-      SectionTitle(u.role == Role.youth ? 'Where things stand' : 'Needs attention'),
+      SectionTitle(u.role == Role.youth ? 'Your next steps' : 'Needs attention'),
       if (u.role == Role.youth ? open.isEmpty : needs.isEmpty)
         EmptyState(
           icon: Icons.check_circle_outline,
-          title: u.role == Role.youth ? 'No open referrals' : 'Nothing is waiting on you',
-          message: u.role == Role.youth ? 'When you request a service, you will see its progress here.' : 'New referrals and due follow-ups will show up here.',
+          title: u.role == Role.youth ? 'No open requests' : 'Nothing is waiting on you',
+          message: u.role == Role.youth ? 'Any support request you make will appear here.' : 'New referrals and due follow-ups will show up here.',
         )
       else
         for (final r in (u.role == Role.youth ? open : needs).take(3)) ReferralCard(r),
@@ -99,6 +118,62 @@ class HomeScreen extends StatelessWidget {
       Notice('In immediate danger or a medical emergency, contact your local emergency services or go to the nearest clinic. This app records referrals and cannot send emergency help.',
           icon: Icons.emergency_outlined, tone: Sem.warning(context)),
     ]);
+  }
+}
+
+class _MemberWelcome extends StatelessWidget {
+  const _MemberWelcome({required this.onCommunity, required this.onSupport, required this.onRequests});
+  final VoidCallback onCommunity, onSupport, onRequests;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(28),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Brand.ink, Brand.indigo, Color(0xFF8E64D8)]),
+        borderRadius: BorderRadius.circular(28),
+      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Container(
+            width: 42,
+            height: 42,
+            padding: const EdgeInsets.all(5),
+            decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(14)),
+            child: Image.asset('assets/brand/care_connect_mark.png', semanticLabel: 'Care Connect'),
+          ),
+          const SizedBox(width: Gap.s),
+          const Text('CARE CONNECT', style: TextStyle(color: Color(0xFFE9E5FF), fontWeight: FontWeight.w700, letterSpacing: 1.2)),
+        ]),
+        const SizedBox(height: Gap.l),
+        Semantics(header: true, child: Text('Find your people. Share ideas. Get support.', style: Theme.of(context).textTheme.headlineMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w800))),
+        const SizedBox(height: Gap.s),
+        Text('Connect around what you love, discover something new, and reach out when you need a hand.', style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: const Color(0xFFF0EDFF))),
+        const SizedBox(height: Gap.l),
+        Wrap(spacing: Gap.s, runSpacing: Gap.s, children: [
+          FilledButton.icon(
+            style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE9E5FF), foregroundColor: cs.primary, minimumSize: const Size(64, 52)),
+            icon: const Icon(Icons.groups_2_outlined),
+            label: const Text('Explore community'),
+            onPressed: onCommunity,
+          ),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Color(0xFFD2CBFF)), minimumSize: const Size(64, 52)),
+            icon: const Icon(Icons.volunteer_activism_outlined),
+            label: const Text('Get support'),
+            onPressed: onSupport,
+          ),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(foregroundColor: Colors.white, side: const BorderSide(color: Color(0xFFD2CBFF)), minimumSize: const Size(64, 52)),
+            icon: const Icon(Icons.assignment_outlined),
+            label: const Text('My requests'),
+            onPressed: onRequests,
+          ),
+        ]),
+      ]),
+    );
   }
 }
 

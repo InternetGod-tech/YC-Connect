@@ -62,7 +62,7 @@ class _Item extends StatelessWidget {
         const SizedBox(height: Gap.s),
         StatusChip(label: state, icon: icon, sem: sem),
         const SizedBox(height: Gap.s),
-        if (f.subjectCode != null) Text('Young person: ${f.subjectCode}'),
+        if (f.subjectCode != null) Text('Member code: ${f.subjectCode}'),
         Text('Owner: ${f.ownerName}'),
       ]),
     );

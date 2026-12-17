@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
@@ -5,6 +8,83 @@ import '../core/theme.dart';
 const _months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 String fmtDate(DateTime d) => '${d.day} ${_months[d.month - 1]} ${d.year}';
 String fmtDateTime(DateTime d) => '${fmtDate(d)}, ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+
+/// Soft ambient color behind the app's frosted surfaces.
+class AmbientBackdrop extends StatefulWidget {
+  const AmbientBackdrop({super.key});
+  @override
+  State<AmbientBackdrop> createState() => _AmbientBackdropState();
+}
+
+class _AmbientBackdropState extends State<AmbientBackdrop> with SingleTickerProviderStateMixin {
+  late final AnimationController _motion = AnimationController(vsync: this, duration: const Duration(seconds: 24));
+  bool _reduceMotion = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = MediaQuery.disableAnimationsOf(context);
+    if (_reduceMotion) {
+      _motion.stop();
+    } else if (!_motion.isAnimating) {
+      _motion.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _motion.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _motion,
+          builder: (context, _) {
+            final phase = _reduceMotion ? 0.0 : _motion.value * 2 * 3.14159;
+            return Stack(
+              children: [
+                Container(color: Theme.of(context).colorScheme.surface),
+                Positioned(
+                  left: -100 + 34 * math.sin(phase),
+                  top: 20 + 24 * math.cos(phase),
+                  child: _Glow(color: Brand.violet.withValues(alpha: dark ? .16 : .12), size: 340),
+                ),
+                Positioned(
+                  right: -110 + 26 * math.cos(phase),
+                  bottom: 40 + 32 * math.sin(phase),
+                  child: _Glow(color: Brand.coral.withValues(alpha: dark ? .13 : .10), size: 320),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _Glow extends StatelessWidget {
+  const _Glow({required this.color, required this.size});
+  final Color color;
+  final double size;
+  @override
+  Widget build(BuildContext context) => ImageFiltered(
+        imageFilter: ui.ImageFilter.blur(sigmaX: 44, sigmaY: 44),
+        child: Container(
+          width: size,
+          height: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(colors: [color, color.withValues(alpha: 0)]),
+          ),
+        ),
+      );
+}
 
 void snack(BuildContext c, String msg, {bool error = false}) {
   final m = ScaffoldMessenger.of(c);
@@ -74,20 +154,26 @@ class Panel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final box = Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: tone?.bg ?? cs.surfaceContainerHighest.withValues(alpha: 0.5),
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: tone == null ? cs.outlineVariant : tone!.fg.withValues(alpha: 0.4)),
+    final box = ClipRRect(
+      borderRadius: BorderRadius.circular(18),
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+        child: Container(
+          padding: padding,
+          decoration: BoxDecoration(
+            color: tone?.bg.withValues(alpha: .82) ?? cs.surfaceContainerHighest.withValues(alpha: 0.64),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(color: tone == null ? cs.outlineVariant : tone!.fg.withValues(alpha: 0.4)),
+          ),
+          child: child,
+        ),
       ),
-      child: child,
     );
     final w = onTap == null
         ? box
         : Material(
             color: Colors.transparent,
-            child: InkWell(borderRadius: BorderRadius.circular(10), onTap: onTap, child: box),
+            child: InkWell(borderRadius: BorderRadius.circular(18), onTap: onTap, child: box),
           );
     return Padding(padding: const EdgeInsets.only(bottom: Gap.s + 2), child: semanticLabel == null ? w : Semantics(label: semanticLabel, container: true, button: onTap != null, child: ExcludeSemantics(child: w)));
   }
@@ -162,7 +248,7 @@ class Notice extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.only(bottom: Gap.s),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: s.bg, borderRadius: BorderRadius.circular(10)),
+        decoration: BoxDecoration(color: s.bg, borderRadius: BorderRadius.circular(16)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Icon(icon, color: s.fg, size: 22),
         const SizedBox(width: 10),
@@ -249,7 +335,7 @@ class Logo extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
-        child: Image.asset('assets/brand/youthcare_logo.png', height: height, semanticLabel: 'YouthCare Connect logo', filterQuality: FilterQuality.high),
+        decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(18)),
+        child: Image.asset('assets/brand/care_connect_mark.png', height: height, semanticLabel: 'Care Connect logo mark', filterQuality: FilterQuality.high),
       );
 }
