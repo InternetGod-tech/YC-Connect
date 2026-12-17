@@ -25,6 +25,7 @@ jobs:
       pages: write
       id-token: write
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out site
         uses: actions/checkout@v4
