@@ -12,7 +12,7 @@ The first service area is Zimbabwe. Design for young people across different bac
 2. **Reels** — short, accessible video for practical skills, creativity, community stories and reviewed wellbeing information. Captions and reduced-motion alternatives are part of the feature.
 3. **Get support** — browse reviewed information, ask a participating provider a question, or request remote or in-person support and follow the next step.
 
-The current feed and reels screens are UI previews with sample content. They do not publish, stream or share user posts. Real accounts, feed storage, video upload/playback and moderation still need implementation.
+The Flutter feed and reels screens remain UI previews. A separate static web preview supports email accounts and shared text posts through Supabase. Member posts stay private to their author until a human moderator approves them; there are no DMs or video uploads. Provider questions, service referrals and shared referral tracking are not connected to the web preview.
 
 ## Visual direction
 
@@ -36,9 +36,9 @@ The Children's Amendment Act No. 8 of 2023 and Medical Services Amendment Act No
 
 ## Shared app and deployment
 
-The current app is a local SQLite prototype with no web target, sign-in, shared feed, cloud database or server-enforced permissions. The in-app role switcher is not an access-control boundary. A shared social app needs authenticated accounts, server-side permissions, post visibility rules, report/block and moderation tools, safe media handling, audit and deletion controls, backup and incident response.
+The downloadable Flutter app remains a local SQLite prototype. The separate static web preview uses Supabase Auth and PostgreSQL for shared community posts. Database row-level security keeps posts private to their author until a moderator publishes them. The web preview does not share local referrals or service requests. The Flutter app's in-app role switcher is not an access-control boundary.
 
-The chosen prototype route is a Flutter web app on static hosting with Supabase Auth and PostgreSQL. The existing native SQLite, file backup and platform-specific code need a cross-platform data layer before web can compile. Keep all cloud content synthetic until the controls and safeguarding plan are reviewed. Supabase's Free Plan currently lists two active projects and a 500 MB database, and projects may pause after a week of low activity; this is suitable only for a small prototype, not a six-month availability guarantee. Verify account, payment, region and retention terms before launch. See [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) and [Supabase billing](https://supabase.com/docs/guides/platform/billing-on-supabase).
+The web preview is a static site deployed through GitHub Pages and uses the separate Care Connect Supabase project. Keep accounts and posts in a supervised pilot until moderation ownership, response times, consent guidance, deletion and incident response have been approved by the team. The Supabase publishable key is public by design; never put the service-role key or database password in the site. Supabase's Free Plan can pause projects after a week of low activity, so it does not guarantee six months of uninterrupted availability. See [GitHub Pages](https://docs.github.com/pages) and [Supabase billing](https://supabase.com/docs/guides/platform/billing-on-supabase).
 
 ## Decisions for the team
 

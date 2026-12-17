@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11101f">
+    <meta name="description" content="Care Connect brings young people together around shared interests and makes it easier to find a path to practical support.">
+    <link rel="icon" href="./care-connect-mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Care Connect — community, with care</title>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Care Connect home">
+        <img src="./care-connect-mark.svg" width="42" height="42" alt="">
+        <span>Care <strong>Connect</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#community">Community</a>
+        <a href="#reels">Reels</a>
+        <a href="#support">Get support</a>
+        <a href="./about.html">About</a>
+      </nav>
+      <button class="button button-quiet" id="open-account" type="button">Sign in</button>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse-dot"></span> A community that makes room for you</span>
+          <h1>Find your people.<br><span>Make room for better days.</span></h1>
+          <p>Meet around the things you care about, share a little inspiration, and find a clear path to practical support when you need it.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#community">Explore community <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="#support">Find support</a>
+          </div>
+          <div class="hero-footnote"><span class="sparkle">✦</span> Your story belongs to you. Choose what you share.</div>
+        </div>
+        <div class="hero-art" aria-label="Abstract illustration of connected circles">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+          <div class="orbit-core"><img src="./care-connect-mark.svg" alt="" width="88" height="88"></div>
+          <div class="float-card card-note"><span class="mini-icon icon-lilac">✳</span><span><strong>Small steps count</strong><small>Progress, at your pace</small></span></div>
+          <div class="float-card card-community"><span class="mini-icon icon-coral">♡</span><span><strong>Good people, good energy</strong><small>Find a community that fits</small></span></div>
+          <div class="hero-stars" aria-hidden="true">✦ <span>✧</span> ✦</div>
+        </div>
+      </section>
+
+      <section class="section-heading" id="community">
+        <div><span class="eyebrow">YOUR SPACE</span><h2>Community, at your pace</h2><p>Discover ideas and conversations around shared interests.</p></div>
+        <button class="button button-primary" id="new-post" type="button" disabled>Share a thought <span aria-hidden="true">＋</span></button>
+      </section>
+
+      <div class="content-grid">
+        <section class="feed-column" aria-label="Community feed">
+          <div class="topic-row" aria-label="Community interests">
+            <button class="topic-chip active" data-topic="All">✦ For you</button>
+            <button class="topic-chip" data-topic="Creativity">◌ Creativity</button>
+            <button class="topic-chip" data-topic="Learning">⌘ Learning</button>
+            <button class="topic-chip" data-topic="Sport">↗ Sport</button>
+            <button class="topic-chip" data-topic="Community">♡ Community</button>
+            <button class="topic-chip" data-topic="Wellbeing">✳ Wellbeing</button>
+          </div>
+          <div id="feed" class="feed" aria-live="polite">
+            <article class="post-card sample-card">
+              <div class="post-top"><div class="avatar avatar-lilac">C</div><div><strong>Care Connect</strong><span>Community prompt · Creativity</span></div><span class="post-mark">✦</span></div>
+              <p>What’s one thing you’ve made, learned or tried lately that you’re proud of?</p>
+              <div class="post-bottom"><span>Be kind. Keep personal details private.</span><span class="sample-tag">START HERE</span></div>
+            </article>
+            <div class="empty-feed" id="empty-feed">
+              <div class="empty-symbol">✧</div>
+              <h3>Your community is taking shape</h3>
+              <p>Member posts appear here after a moderator reviews them. Until then, explore the prompts and interests.</p>
+              <button class="text-button" type="button" id="empty-signin">Sign in to share a thought <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <p class="feed-note"><span aria-hidden="true">ⓘ</span> Member posts are reviewed before they appear. No private messages or video uploads in this preview.</p>
+        </section>
+
+        <aside class="right-rail">
+          <section class="panel account-panel" id="account-panel" aria-labelledby="account-title">
+            <div class="panel-kicker"><span class="mini-icon icon-lilac">◉</span> YOUR ACCOUNT</div>
+            <h3 id="account-title">Join the conversation</h3>
+            <p class="panel-intro">Use a nickname. Keep your personal and health details private.</p>
+            <div class="account-toggle" role="group" aria-label="Account action">
+              <button type="button" class="account-mode selected" data-mode="signin">Sign in</button>
+              <button type="button" class="account-mode" data-mode="signup">Create account</button>
+            </div>
+            <form id="auth-form">
+              <label id="display-name-wrap" class="hidden">Nickname<input id="display-name" type="text" maxlength="30" autocomplete="nickname" placeholder="What should we call you?"></label>
+              <label>Email<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+              <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+              <button class="button button-primary full-width" id="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            </form>
+            <div class="account-footer"><span class="lock-icon">⌑</span> Your account is private by default.</div>
+            <button class="text-button hidden" id="signout" type="button">Sign out</button>
+            <p class="message" id="auth-message" role="status"></p>
+            <p class="session-label hidden" id="session-label"></p>
+          </section>
+
+          <section class="support-card" id="support">
+            <div class="support-glow" aria-hidden="true"></div>
+            <span class="mini-icon icon-coral">♡</span>
+            <span class="eyebrow">WHEN YOU NEED A HAND</span>
+            <h3>Support is part of the story.</h3>
+            <p>The service and referral screens in the downloadable app use demo listings. They aren’t connected to real providers yet.</p>
+            <div class="support-rule"></div>
+            <p class="support-small">For in-person care, a provider can explain consent and safe-adult arrangements case by case. If involving a parent or caregiver may be unsafe, seek guidance from a trusted adult or trained safeguarding professional.</p>
+            <p class="support-small"><strong>This preview cannot contact emergency services.</strong> If you are in immediate danger, contact local emergency services or a trusted person nearby.</p>
+          </section>
+
+          <section class="mini-panel" id="reels">
+            <div class="mini-panel-title"><span class="mini-icon icon-coral">▶</span><span><strong>Reels are on the way</strong><small>Short ideas, good energy</small></span></div>
+            <p>Video uploads and playback are off in this preview while the community safety plan is being prepared.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section class="closing-band" id="about">
+        <div class="closing-mark">✦</div>
+        <div><span class="eyebrow">CARE CONNECT</span><h2>Connection can start small.</h2><p>A youth-centred community, with a thoughtful route to practical support.</p></div>
+        <a class="button button-quiet" href="#home">Back to top ↑</a>
+      </section>
+      <footer class="footer"><span>Care Connect · PROJECT-CORE · MYTHOSPRIME</span><span>Community preview · Zimbabwe</span><a href="./about.html">About the team</a><a href="./privacy.html">Privacy & safety</a></footer>
+    </main>
+
+    <dialog id="post-dialog" class="dialog">
+      <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="Close">×</button></form>
+      <span class="eyebrow">SHARE WITH CARE</span><h2>What’s on your mind?</h2>
+      <p>Use a nickname. Don’t include health details, phone numbers, addresses, school names or plans to meet. A moderator reviews posts before they’re shared.</p>
+      <form id="post-form">
+        <label>Choose a topic<select id="post-topic"><option>Creativity</option><option>Learning</option><option>Sport</option><option>Community</option><option>Wellbeing</option></select></label>
+        <label>Your thought<textarea id="post-body" rows="5" maxlength="500" required minlength="5" placeholder="Share an idea, a win, or a question for the community…"></textarea></label>
+        <div class="dialog-actions"><button class="button button-quiet" id="cancel-post" type="button">Cancel</button><button class="button button-primary" type="submit">Send for review <span aria-hidden="true">→</span></button></div>
+      </form>
+      <p class="message" id="post-message" role="status"></p>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -3,7 +3,7 @@
 
 A Flutter youth community prototype for connecting around shared interests, discovering short-form video and finding support. Its original youth health and wellbeing service discovery, request and referral workflow remains a core experience. The interface uses a modern indigo, violet and coral palette with subdued ambient motion and translucent panels.
 
-The current build runs on the device with a local SQLite database. It has no sign-in, server, sync or web target. The directory is sample data only; no public or real-world service is connected.
+The downloadable Flutter build runs locally with SQLite. A separate static web preview under `site/` provides email sign-in and a shared text community feed backed by Care Connect's Supabase project. Posts start private and require a human moderator to publish. The demo service directory and referral workflow are not connected to real providers or shared across devices.
 
 The broader product direction, including the community feed, reels, support pathways, safeguarding and free-hosting evaluation, is in [docs/PRODUCT_DIRECTION.md](docs/PRODUCT_DIRECTION.md).
 
@@ -49,7 +49,10 @@ First job: run the commands below, then send me the analyzer/test output so I ca
 | macOS | `CareConnect-macos-unsigned.zip` | Right-click → Open | Unsigned. Notarised distribution needs a paid Apple Developer account. |
 | iOS | `CareConnect-ios-unsigned.zip` | Cannot be installed | Needs a paid Apple Developer account. |
 
-These artifacts are downloadable builds, not a shared online service. The shared web app is a separate milestone: this repository has no web target, account sign-in, server API or cloud database yet. The free hosting route and its limits are documented in [docs/PRODUCT_DIRECTION.md](docs/PRODUCT_DIRECTION.md).
+These artifacts are downloadable builds. The community web preview is deployed separately from the Flutter downloads. Its Supabase schema and row-level security are in [supabase/schema.sql](supabase/schema.sql). The preview does not handle health records, referrals, video uploads or direct messages. Keep it supervised and use synthetic content until the safeguarding and moderation process is approved. See [docs/PRODUCT_DIRECTION.md](docs/PRODUCT_DIRECTION.md) for free-plan limitations.
+
+## Shared web preview
+The static site lives in `site/` and deploys to GitHub Pages on pushes to `main` or `codex/care-connect-identity`. It uses the Supabase **publishable** key in `site/config.js`; that key is public by design and all table access is restricted by row-level security. Never add a database password or service-role key to this repository. After the first Pages deployment, set the Supabase Auth Site URL and allowed redirect URL to `https://internetgod-tech.github.io/YC-Connect/` so email confirmation returns to the preview. Member posts are private until a human moderator publishes them in Supabase Studio. Do not use real health or case information.
 
 ## Loading your verified directory
 Edit `assets/data/directory.json` (format explained inside the file). Set a service to `"verified"` only after the provider has confirmed it. The file is read when the database is first created or when an administrator resets data. Existing installs keep their data until reset; use **Data → Reset** (after a backup).
@@ -61,6 +64,8 @@ lib/domain   models.dart, engine.dart   all referral rules: state machine, roles
 lib/data     app_db.dart                SQLite connection, schema, versioning, backup/restore
 lib/core     theme.dart, controller.dart design tokens, settings, active role
 lib/ui       one file per area           screens call the engine; they never write SQL
+site         index.html, app.js          shared web community preview
+supabase     schema.sql                  Postgres tables, triggers and row-level policies
 assets       brand/, data/directory.json
 test         engine_test.dart, app_test.dart
 ```
