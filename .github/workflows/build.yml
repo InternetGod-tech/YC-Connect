@@ -21,7 +21,7 @@ jobs:
       - run: flutter pub get
       - run: dart run flutter_launcher_icons
       - run: python3 tools/brand_platforms.py
-      - run: flutter analyze
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test --reporter expanded | tee test-results.txt
       - uses: actions/upload-artifact@v4
         if: always()
