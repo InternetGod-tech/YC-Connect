@@ -7,18 +7,10 @@ The downloadable Flutter build runs locally with SQLite. A separate static web p
 
 The broader product direction, including the community feed, reels, support pathways, safeguarding and free-hosting evaluation, is in [docs/PRODUCT_DIRECTION.md](docs/PRODUCT_DIRECTION.md).
 
-## Status (read this first)
-This repository was written without access to a Flutter SDK, so **it has not yet been compiled or run**. What has and has not been checked:
+## Build and release status
+GitHub Actions has passed Flutter analysis, the Dart test suite, and Android, Windows and Linux release builds for the current preview. The Android APK is debug-signed for testing. Check the [Actions runs](https://github.com/InternetGod-tech/YC-Connect/actions) for current macOS/iOS build status and artifacts. Screen reader, keyboard and contrast checks still need testing on physical devices; see [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
 
-| Item | State |
-|---|---|
-| Referral engine, schema, seed data, tests (`test/engine_test.dart`) | Written. **Not yet run.** The earlier Python prototype's 13 tests passed; this Dart port is new. |
-| Screens, navigation, themes, Settings, About, Admin | Written. **Not yet compiled.** Expect a few analyzer errors on first run. |
-| Widget tests (`test/app_test.dart`) | Written. **Not yet run.** |
-| Windows / Linux / macOS / Android / iOS builds | Build workflow written (`.github/workflows/build.yml`). **No platform has been built.** |
-| Screen reader, keyboard, contrast checks | Built in by design, **not yet tested on a device**. See `docs/ACCESSIBILITY.md`. |
-
-First job: run the commands below, then send me the analyzer/test output so I can fix whatever fails.
+The [Care Connect v0.1.0 preview release](https://github.com/InternetGod-tech/YC-Connect/releases/tag/v0.1.0) is marked as a pre-release while safeguarding and moderation procedures are finalized.
 
 ## Quick start (Windows, VS Code)
 1. Install Flutter (stable, 3.27 or newer): https://docs.flutter.dev/get-started/install/windows/desktop. Run `flutter doctor` and fix what it flags.
