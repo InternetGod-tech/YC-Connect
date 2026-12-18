@@ -142,7 +142,64 @@ create trigger care_connect_post_alias_before_insert
   before insert or update of author_id, author_alias on public.community_posts
   for each row execute function public.set_care_connect_post_alias();
 
--- Moderation is deliberately manual during this pilot. Review a submission
--- privately in Supabase Studio before publishing it to the authenticated feed:
--- update public.community_posts set status = 'published' where id = '<post uuid>';
--- To hide a post, set status = 'removed'. Never expose the service_role key.
+-- Realtime moderation access. Existing databases can apply the matching file
+-- in migrations/202612180001_realtime_community_moderation.sql.
+create table if not exists public.staff_roles (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  role text not null check (role in ('moderator', 'admin')),
+  created_at timestamptz not null default now(),
+  primary key (user_id, role)
+);
+
+alter table public.staff_roles enable row level security;
+revoke all on public.staff_roles from anon, authenticated;
+grant select on public.staff_roles to authenticated;
+drop policy if exists "staff can read own role" on public.staff_roles;
+create policy "staff can read own role"
+  on public.staff_roles for select to authenticated
+  using (user_id = (select auth.uid()));
+
+create or replace function public.has_care_connect_role(required_role text)
+returns boolean
+language sql stable security definer set search_path = ''
+as $$
+  select exists (
+    select 1 from public.staff_roles r
+    where r.user_id = (select auth.uid()) and r.role = required_role
+  );
+$$;
+revoke all on function public.has_care_connect_role(text) from public, anon;
+grant execute on function public.has_care_connect_role(text) to authenticated;
+
+revoke update on public.profiles from authenticated;
+grant update (display_name) on public.profiles to authenticated;
+revoke update on public.community_posts from authenticated;
+grant update (status) on public.community_posts to authenticated;
+
+drop policy if exists "moderators read all posts" on public.community_posts;
+create policy "moderators read all posts"
+  on public.community_posts for select to authenticated
+  using ((select public.has_care_connect_role('moderator')) or (select public.has_care_connect_role('admin')));
+drop policy if exists "moderators publish or remove posts" on public.community_posts;
+create policy "moderators publish or remove posts"
+  on public.community_posts for update to authenticated
+  using ((select public.has_care_connect_role('moderator')) or (select public.has_care_connect_role('admin')))
+  with check ((select public.has_care_connect_role('moderator')) or (select public.has_care_connect_role('admin')));
+drop policy if exists "moderators read all reports" on public.post_reports;
+create policy "moderators read all reports"
+  on public.post_reports for select to authenticated
+  using ((select public.has_care_connect_role('moderator')) or (select public.has_care_connect_role('admin')));
+
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'community_posts'
+  ) then
+    alter publication supabase_realtime add table public.community_posts;
+  end if;
+end;
+$$;
+
+-- Never expose the service_role key. Assign the first administrator manually
+-- in SQL Editor after verifying their Supabase account identity.

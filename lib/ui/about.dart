@@ -19,7 +19,7 @@ class AboutScreen extends StatelessWidget {
       const SectionTitle('What it does'),
       const Text('Care Connect connects young people around shared interests and positive community activities, with short-form ideas and a clear route to practical support. Its original youth health and wellbeing service discovery, requests and follow-up remain part of the project.'),
       const SectionTitle('Why it exists'),
-      const Text('The current prototype is a local-only demonstration of service discovery, requests and follow-up. Its service directory is sample data, not a live or verified list. The first service area is Zimbabwe; local services, safeguarding rules and consent workflows need review before real cases are handled.'),
+      const Text('The downloadable app stores service requests on this device and does not send them to a health provider. Only provider-confirmed listings appear in its directory. For current facility information, use the Ministry of Health and Child Care facility finder. Private support conversations and referrals through Care Connect are under development.'),
       const SectionTitle('HackLab'),
       const Text('Category 1: Holistic Youth Health & Well-being.'),
       const SectionTitle('Founder and team lead'),
@@ -40,9 +40,10 @@ class AboutScreen extends StatelessWidget {
             ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [photo, const SizedBox(width: Gap.l), Expanded(child: text)])
             : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [photo, const SizedBox(height: Gap.m), text]);
       }),
-      const SectionTitle('The team'),
+      const SectionTitle('Current team'),
       const _Member('Thembinkosi Mhindi', 'Founder, Team Lead and sole Technical Lead', 'Architecture, software, security, testing and deployment.'),
       const _Member('Takunda Guniwisi', 'Mental-health and social-work specialist', 'Psychosocial workflow, safeguarding input and stakeholder validation.'),
+      const SectionTitle('Project contributors'),
       const _Member('Praymore Kusena', 'Arts and communications', 'Youth-facing communication, evidence and presentation support.'),
       const _Member('Rarami Raren Mukuni', 'Design and presentation', 'Visual communication and presentation input.'),
       const SectionTitle('Names, side by side'),

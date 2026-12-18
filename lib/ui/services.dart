@@ -22,7 +22,9 @@ class _FindServicesScreenState extends State<FindServicesScreen> {
     final app = AppScope.of(context);
     final e = app.engine;
     final worker = app.user.role == Role.worker;
-    var list = e.directory(category: _category);
+    // Only confirmed entries are shown to members; the local seed data stays
+    // available only to admins for workflow demonstrations and review.
+    var list = e.directory(category: _category).where((s) => s.status == 'verified').toList();
     final q = _q.trim().toLowerCase();
     if (q.isNotEmpty) list = list.where((s) => '${s.facilityName} ${s.district} ${s.province}'.toLowerCase().contains(q)).toList();
     return PageBody(children: [
@@ -30,7 +32,22 @@ class _FindServicesScreenState extends State<FindServicesScreen> {
       const SizedBox(height: Gap.xs),
       Text(worker ? 'Choose a suitable service, then complete the request.' : 'Choose the kind of support you are looking for.'),
       const SizedBox(height: Gap.m),
-      if (!worker) Notice('This prototype uses sample service listings. It is not a live directory and cannot connect you to a real provider.', icon: Icons.info_outline),
+      if (!worker) Panel(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          const Text('Find a health facility', style: TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: Gap.xs),
+          const Text('For current Zimbabwe facility listings, use the Ministry of Health and Child Care facility finder. Confirm services and consent requirements with the facility before travelling.'),
+          const SizedBox(height: Gap.s),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.open_in_new),
+            label: const Text('Copy official facility finder link'),
+            onPressed: () async {
+              await Clipboard.setData(const ClipboardData(text: 'https://impilo.mohcc.gov.zw/welcome/find-care'));
+              if (context.mounted) snack(context, 'Official facility finder link copied. Open it in your browser.');
+            },
+          ),
+        ]),
+      ),
       Wrap(spacing: Gap.s, runSpacing: Gap.s, children: [
         ChoiceChip(label: const Text('All support'), selected: _category == null, onSelected: (_) => setState(() => _category = null)),
         for (final c in e.categories()) ChoiceChip(label: Text(c), selected: _category == c, onSelected: (_) => setState(() => _category = c)),
@@ -41,8 +58,10 @@ class _FindServicesScreenState extends State<FindServicesScreen> {
       if (list.isEmpty)
         EmptyState(
           icon: Icons.search_off,
-          title: 'No services found',
-          message: _category == null ? 'Nothing matches your search. Try a different place.' : 'No service is taking requests for "$_category" ${q.isEmpty ? 'yet' : 'in that place'}. Try another kind of support or search term.',
+          title: 'No verified services listed',
+          message: worker
+              ? 'There are no provider-confirmed services available to request yet.'
+              : 'There are no provider-confirmed services available in this directory. Use the official facility finder above for current listings.',
         )
       else
         for (final s in list) _ServiceCard(s),

@@ -2,52 +2,49 @@
 
 ## Product promise
 
-Care Connect is a youth-centred social community for meeting people, sharing interests, discovering ideas through short videos, and reaching out when someone needs support. Keep the project's original youth health and wellbeing purpose as a core pathway: people can find reviewed guidance, ask participating services questions, request support, and follow a referral. Social connection and practical help belong in the same welcoming product. The app does not diagnose, triage with AI, or replace a clinician, counsellor, social worker or safeguarding professional.
-
-The first service area is Zimbabwe. Design for young people across different backgrounds, genders, abilities and household situations. Let people find peer communities around interests and positive activities without treating romantic matching, public follower counts or popularity rankings as the purpose of the app.
+Care Connect is a youth-centred community for sharing interests, meeting people and finding a path to practical support. Its first service area is Zimbabwe. It does not diagnose, triage with AI, or replace a clinician, counsellor, social worker or safeguarding professional.
 
 ## Main experiences
 
-1. **Community feed** — discover interests, events, positive projects and peer-created posts. Make it clear who can see a post before it is shared.
-2. **Reels** — short, accessible video for practical skills, creativity, community stories and reviewed wellbeing information. Captions and reduced-motion alternatives are part of the feature.
-3. **Get support** — browse reviewed information, ask a participating provider a question, or request remote or in-person support and follow the next step.
+1. **Community** — members create accounts, post under a nickname, reply in shared threads, report content and receive live feed updates. Posts and replies stay private to their authors until a moderator approves them.
+2. **Health facility search** — the website links to Zimbabwe’s Ministry of Health and Child Care [official facility finder](https://impilo.mohcc.gov.zw/welcome/find-care). Care Connect does not copy unverified facility listings.
+3. **Private support** — service questions, case referrals and private support conversations are under development. The site must not suggest that it can make an appointment, contact a provider or respond to an emergency.
+4. **Reels** — short, accessible video for skills, creativity and reviewed wellbeing information is planned. Captions and reduced-motion alternatives belong in that feature.
 
-The Flutter feed and reels screens remain UI previews. A separate static web preview supports email accounts and shared text posts through Supabase. Member posts stay private to their author until a human moderator approves them; there are no DMs or video uploads. Provider questions, service referrals and shared referral tracking are not connected to the web preview.
+The website uses Supabase Auth, PostgreSQL row-level security, a human moderation queue and live updates. The Flutter downloads still use a local SQLite workflow; they do not yet share website accounts, posts or referrals. Their member-facing directory shows provider-confirmed entries only.
 
 ## Visual direction
 
-- Keep the product name **Care Connect** and the established indigo, violet and coral palette.
-- Use a lively but readable interface: softly moving ambient light, selective frosted panels, clear hierarchy, and responsive mobile and desktop layouts.
-- Respect reduced-motion preferences. Reels and motion must not be the only way to access information.
-- Keep sensitive support details out of public posts, notifications, browser titles and preview cards. Provide a clear private route for support requests.
-- Draw inspiration from Dribbble, Figma, Dev Community, Muzli, Create UI and Awwwards while keeping the app recognisable and usable for its audience.
+- Use an original, editorial visual language with strong type scale, useful whitespace, real team photography and a distinctive Care Connect plus mark.
+- Keep body copy easy to read on phones, with generous text size, contrast and line spacing.
+- Use movement to signal live activity. Respect reduced-motion preferences and keep all essential content still readable.
+- Use clear rectangular controls and surfaces that remain large enough to tap and read.
+- Draw inspiration from [M2 Clinic](https://m2clinic.ru/en), [Serif Health](https://www.serifhealth.com/) and [Roveia Health](https://www.roveia.com/) while keeping Care Connect’s content, colours and community voice original.
 
 ## Safety and community rules
 
-- Plan for moderation, report and block controls, account recovery and a clear escalation owner before enabling public posting or direct messages.
-- Do not expose a young person's precise location, school, travel plans, health details or support requests in public profile fields or feed previews.
-- Avoid open direct messaging with unknown adults in the youth community. Establish trusted-adult and safeguarding workflows with local practitioners before adding private contact features.
-- Keep the existing health/support flow available. Treat travel accompaniment, guardian status and consent to a health service as separate issues; handle under-18 cases individually under current Zimbabwean law and the receiving provider's process.
-- If a parent or caregiver may be unsafe, do not route a disclosure to them by default. Give people a private route to a trained safeguarding contact.
-- Do not ask every member whether they are experiencing abuse. Use trained staff and an approved protocol for disclosures; the app itself cannot assess safety or dispatch emergency help.
-- Verify provider listings, service availability and community information with named local owners. Use fictitious data until privacy, safeguarding and security reviews are complete.
+- Community content is human-reviewed before publication; reports are visible to moderators. Assign and supervise moderation before opening accounts widely.
+- Keep precise location, school, travel plans, health details and support requests out of public profiles and posts.
+- Do not introduce open direct messages with unknown adults. Build private support contact only with participating provider accounts, verified staff, reporting and a local safeguarding process.
+- Treat travel accompaniment, guardian status and consent to a health service as separate matters. For under-18s, the receiving provider must guide the case-by-case process; if a parent or caregiver may be unsafe, do not route information to them by default.
+- Verify service listings and information with a named local owner before publishing them. Contact the provider before a young person travels.
+- Care Connect cannot assess abuse disclosures or dispatch emergency help. Any future disclosures workflow requires trained staff and an approved escalation process.
 
-The Children's Amendment Act No. 8 of 2023 and Medical Services Amendment Act No. 3 of 2026 are relevant to safeguarding and health-service workflows. Confirm the product with a Zimbabwean safeguarding lead and legal adviser before handling real cases.
+Zimbabwean legal and safeguarding requirements must be reviewed with a local safeguarding lead and legal adviser before storing real support cases. The Children's Amendment Act No. 8 of 2023 and Medical Services Amendment Act No. 3 of 2026 are relevant to that review.
 
-## Shared app and deployment
+## Backend and deployment
 
-The downloadable Flutter app remains a local SQLite prototype. The separate static web preview uses Supabase Auth and PostgreSQL for shared community posts. Database row-level security keeps posts private to their author until a moderator publishes them. The web preview does not share local referrals or service requests. The Flutter app's in-app role switcher is not an access-control boundary.
+The website is a static GitHub Pages build connected to the separate Care Connect Supabase project. The backend stores email accounts, private profiles, moderated community posts, reports and moderator roles. Row-level security limits member and staff access. Apply checked-in migrations from `supabase/migrations/` to keep the hosted database in sync with the repository.
 
-The web preview is a static site deployed through GitHub Pages and uses the separate Care Connect Supabase project. Keep accounts and posts in a supervised pilot until moderation ownership, response times, consent guidance, deletion and incident response have been approved by the team. The Supabase publishable key is public by design; never put the service-role key or database password in the site. Supabase's Free Plan can pause projects after a week of low activity, so it does not guarantee six months of uninterrupted availability. See [GitHub Pages](https://docs.github.com/pages) and [Supabase billing](https://supabase.com/docs/guides/platform/billing-on-supabase).
+The website and database can run on free plans for a small pilot. Supabase may pause a Free project after a week of low activity and the Free plan has no automatic backups. This is not a six-month uptime guarantee. Keep the community supervised and do not store real health records or abuse disclosures in public posts.
 
-## Decisions for the team
+## Decisions still needed before private support is enabled
 
-- Which age range can create accounts, and how will age-appropriate experiences be enforced?
-- Who moderates the feed and reports, and how quickly can harmful content be handled?
-- Which video sources and file limits can be supported within the hosting budget?
-- Which support providers answer questions, through what channel, and at what hours?
-- Who verifies directory entries and owns safeguarding escalation in Zimbabwe?
-- What retention, access logging, backup and deletion rules apply to social content and support records?
+- Which age range can create accounts, and how are age-appropriate experiences enforced?
+- Who moderates posts and reports, and how quickly can harmful content be reviewed?
+- Which providers take part in service questions and referrals, and how are their accounts verified?
+- Who owns safeguarding escalation and consent guidance in Zimbabwe?
+- What retention, access logging, backup, deletion and incident-response rules apply to private support messages?
 
 ## Reference material
 
